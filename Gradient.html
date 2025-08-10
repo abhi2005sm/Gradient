@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Color Button</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background-image: linear-gradient(to right, rgb(92,152,100), rgb(55,47,250));
+      transition: background-image 0.5s ease-in-out;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .buttonContainer {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .copyCode {
+      margin-top: 20px;
+      font-family: monospace;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <section>
+    <div class="buttonContainer">
+       <button id="myButton">Left</button>
+       <button id="myButton1">Right</button>
+    </div>
+    <h2>Copy the here</h2>
+    <div class="copyCode" id="copyCode">
+      background-image: linear-gradient(to right, rgb(92,152,100), rgb(55,47,250));
+    </div>
+  </section>
+
+  <script>
+    let myBtn = document.getElementById("myButton");
+    let myBtn1 = document.getElementById("myButton1");
+    let copyCodeDiv = document.getElementById("copyCode");
+
+    const sum = () => {
+      let myNum = "0123456789abcdef";
+      let color = "#";
+      for (let i = 0; i < 6; i++) {
+        color += myNum[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    };
+
+   
+    let rgb = sum();
+    let rgb2 = sum();
+
+    const updateGradient = () => {
+      document.body.style.backgroundImage =
+        `linear-gradient(to right, ${rgb}, ${rgb2})`;
+      copyCodeDiv.textContent =
+        `background-image: linear-gradient(to right, ${rgb}, ${rgb2});`;
+    };
+
+    const handleButton1 = () => {
+      rgb = sum(); 
+      updateGradient();
+    };
+
+    const handleButton2 = () => {
+      rgb2 = sum(); 
+      updateGradient();
+    };
+
+    myBtn.addEventListener("click", handleButton1);
+    myBtn1.addEventListener("click", handleButton2);
+
+    updateGradient();
+  </script>
+</body>
+</html>
