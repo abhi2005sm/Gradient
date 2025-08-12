@@ -93,8 +93,9 @@
 
     myBtn.addEventListener("click", handleButton1);
     myBtn1.addEventListener("click", handleButton2);
-    
-    updateGradient();
+    copyCodeDiv.addEventListener("click",()=>{
+      navigator.clipboard.writeText(copyCodeDiv.innerHTML);
+    });
   </script>
 </body>
 </html>
