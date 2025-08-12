@@ -78,20 +78,23 @@
     };
 
     const handleButton1 = () => {
-      myBtn.innerHTML=rgb;
       rgb = sum(); 
+      myBtn.innerHTML=rgb;
+      console.log(rgb);
       updateGradient();
     };
 
     const handleButton2 = () => {
-      myBtn1.innerHTML=rgb2;
       rgb2 = sum(); 
+      myBtn1.innerHTML=rgb2;
+      console.log(rgb2);
       updateGradient();
     };
 
     myBtn.addEventListener("click", handleButton1);
     myBtn1.addEventListener("click", handleButton2);
     
+    updateGradient();
   </script>
 </body>
 </html>
